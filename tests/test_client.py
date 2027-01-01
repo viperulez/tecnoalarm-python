@@ -935,7 +935,7 @@ class TestReadEvents:
 
 class TestCLIParser:
     def test_all_commands_registered(self):
-        from tecnoalarm.client import COMMANDS, build_parser
+        from tecnoalarm.cli import COMMANDS, build_parser
         parser = build_parser()
         for cmd in COMMANDS:
             args = parser.parse_args(["127.0.0.1", cmd] +
@@ -947,23 +947,23 @@ class TestCLIParser:
             assert args.command == cmd
 
     def test_watch_not_in_commands_dict(self):
-        from tecnoalarm.client import COMMANDS
+        from tecnoalarm.cli import COMMANDS
         assert "watch" not in COMMANDS
 
     def test_arm_programs_are_zero_based(self):
-        from tecnoalarm.client import build_parser
+        from tecnoalarm.cli import build_parser
         parser = build_parser()
         args = parser.parse_args(["127.0.0.1", "arm", "1", "3"])
         assert args.programs == [0, 2]
 
     def test_json_flag(self):
-        from tecnoalarm.client import build_parser
+        from tecnoalarm.cli import build_parser
         parser = build_parser()
         args = parser.parse_args(["127.0.0.1", "--json", "status"])
         assert args.json is True
 
     def test_defaults(self):
-        from tecnoalarm.client import build_parser
+        from tecnoalarm.cli import build_parser
         parser = build_parser()
         args = parser.parse_args(["192.168.1.1"])
         assert args.port == 10001

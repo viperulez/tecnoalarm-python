@@ -97,20 +97,18 @@ tecnoalarm 192.168.150.150 partial 2
 ## Library usage
 
 ```python
-from tecnoalarm import Connection, login, read_panel_info, read_panel_status, do_arm
+from tecnoalarm import Connection, make_key, login, read_panel_info, do_arm
 
-conn = Connection("192.168.150.150", 10001, "your_passphrase_")
-session = login(conn, "1234")
+key = make_key("your_passphrase_")
 
-info = read_panel_info(conn, session)
-print(f"Panel: {info['model_name']} (serial {info['serial']})")
+with Connection("192.168.150.150", 10001, key) as conn:
+    session, clock = login(conn, appid=1, code="1234")
 
-status = read_panel_status(conn, session)
-print(f"Battery OK: {status['battery_ok']}")
+    info = read_panel_info(conn, session)
+    print(f"Panel: {info['model']} (id={info['model_id']})")
 
-do_arm(conn, session, info["model_id"], programs=[0, 1], exclude_open=True)
-
-conn.close()
+    # Arm program 1, auto-excluding open zones
+    do_arm(conn, session, info["model_id"], program=0, exclude_open=True)
 ```
 
 ## Connection
